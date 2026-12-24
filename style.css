@@ -1,0 +1,89 @@
+:root{
+  --bg:#f4fbff;
+  --card:#fff;
+  --accent:#1f6feb;
+  --muted:#5b6470;
+  --success:#1fa65a;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family:Inter,Arial,system-ui;
+  background:var(--bg);
+  color:#0b1a2b;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:18px;
+}
+
+.app{
+  width:1100px;
+  max-width:100%;
+  background:var(--card);
+  border-radius:12px;
+  box-shadow:0 12px 40px rgba(10,20,30,0.08);
+  overflow:hidden;
+}
+
+header{
+  padding:18px 22px;
+  border-bottom:1px solid #eef3f6;
+}
+header h1{margin:0;font-size:20px}
+.subtitle{margin:6px 0 0 0;color:var(--muted);font-size:13px}
+
+.main-grid{
+  display:grid;
+  grid-template-columns: 1fr 380px;
+  gap:16px;
+  padding:18px;
+}
+
+.map-panel{
+  padding:12px;
+  background:linear-gradient(180deg,#ffffff,#fbfdff);
+  border-radius:8px;
+  border:1px solid #eef6fb;
+  position:relative;
+}
+
+#campusMap{width:100%;height:520px;border-radius:6px;display:block}
+
+.map-hint{
+  margin-top:8px;font-size:13px;color:var(--muted)
+}
+
+.control-panel{
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+}
+
+.controls{
+  background:#fcfeff;padding:12px;border-radius:8px;border:1px solid #eef6fb;
+}
+.controls label{display:block;margin-bottom:8px;font-size:13px;color:var(--muted)}
+.controls select{width:100%;padding:8px;border-radius:8px;border:1px solid #e6eef5;background:white;font-size:14px}
+
+.btn-row{display:flex;gap:8px;margin-top:8px}
+.btn-row button{flex:1;padding:10px;border-radius:8px;border:none;background:var(--accent);color:white;font-weight:600;cursor:pointer}
+.btn-row .secondary{background:#f0f6fb;color:var(--accent);border:1px solid #d7e9ff}
+
+.chat{
+  background:#fff;padding:12px;border-radius:8px;border:1px solid #eef6fb;display:flex;flex-direction:column;height:340px;
+}
+.messages{flex:1;overflow:auto;padding-right:6px}
+.msg{margin-bottom:10px}
+.msg.bot{color:#0b2b4a}
+.msg.user{color:var(--accent);text-align:right}
+
+.chat-form{display:flex;gap:8px;margin-top:10px}
+.chat-form input{flex:1;padding:10px;border-radius:8px;border:1px solid #e6eef9}
+.chat-form button{padding:10px 14px;border-radius:8px;border:none;background:var(--accent);color:white;cursor:pointer}
+
+.legend{font-size:13px;color:var(--muted);padding:8px;border-radius:8px;border:1px solid #eef6fb;background:#fcfeff}
+
+.footer{padding:12px 18px;border-top:1px solid #eef3f6;font-size:13px;color:var(--muted)}

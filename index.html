@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>CampusNav — Campus Navigation Chatbot</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header>
+      <h1>CampusNav 🤖🗺️</h1>
+      <p class="subtitle">Ask where to go or pick start/end on the map. Example: "How do I get from Library to CSE Block?"</p>
+    </header>
+
+    <main class="main-grid">
+      <section class="map-panel">
+        <!-- SVG map (simple schematic). Nodes and paths are drawn by app.js -->
+        <svg id="campusMap" viewBox="0 0 1000 700" role="img" aria-label="Campus map">
+          <!-- background grid to make it feel like a map -->
+          <defs>
+            <filter id="glow">
+              <feGaussianBlur stdDeviation="4" result="coloredBlur"/>
+              <feMerge>
+                <feMergeNode in="coloredBlur"/>
+                <feMergeNode in="SourceGraphic"/>
+              </feMerge>
+            </filter>
+          </defs>
+
+          <rect x="0" y="0" width="1000" height="700" fill="#eef6f9"></rect>
+
+          <!-- edges and nodes are inserted here by JS -->
+          <g id="edges"></g>
+          <g id="pathLayer"></g>
+          <g id="nodes"></g>
+        </svg>
+
+        <div class="map-hint">Click a node to set start/end. Click again to toggle selection.</div>
+      </section>
+
+      <section class="control-panel">
+        <div class="controls">
+          <label>Start:
+            <select id="startSelect"></select>
+          </label>
+          <label>End:
+            <select id="endSelect"></select>
+          </label>
+
+          <div class="btn-row">
+            <button id="findBtn">Find Route</button>
+            <button id="clearBtn" class="secondary">Clear</button>
+          </div>
+        </div>
+
+        <div class="chat">
+          <div id="messages" class="messages" aria-live="polite"></div>
+
+          <form id="chatForm" class="chat-form" autocomplete="off">
+            <input id="chatInput" placeholder='Chat (e.g. "How to get from Library to Cafeteria?")' />
+            <button type="submit">Send</button>
+          </form>
+        </div>
+
+        <details class="legend">
+          <summary>Legend</summary>
+          <ul>
+            <li><strong>Blue nodes</strong> — buildings/points</li>
+            <li><strong>Green line</strong> — computed shortest path</li>
+            <li><strong>Black lines</strong> — walkable paths</li>
+          </ul>
+        </details>
+      </section>
+    </main>
+
+    <footer class="footer">Developed as a mini project demo — extend it with real map tiles, routing weights, or a backend.</footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
